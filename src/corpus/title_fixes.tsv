@@ -1,0 +1,42 @@
+pdf_page	ocr_title	ocr_pinyin	fixed_title	fixed_pinyin	reason
+38		Ganqí	干漆	Ganqi	中文名整行漏识别，据拼音和拉丁名 TOXICODENDRI RESINA
+55	千年健	Qianníanjían	千年健	Qiannianjian	拼音误识别
+58	川木香	Chuanmuxíang	川木香	Chuanmuxiang	拼音误识别
+64	川棟子	Chuanlianzi	川楝子	Chuanlianzi	形近字
+70		Xiaoji	小蓟	Xiaoji	中文名整行漏识别，据拼音和拉丁名 CIRSII HERBA
+95	牛膝	Niui	牛膝	Niuxi	拼音误识别
+110	真且	Gancao	甘草	Gancao	中文名误识别，据拼音和拉丁名 GLYCYRRHIZAE RADIX ET RHIZOMA
+116	石	Shihu	石斛	Shihu	两字间距大，第二字漏识别
+120	石	Shigao	石膏	Shigao	两字间距大，第二字漏识别
+131	白	Baishao	白芍	Baishao	两字间距大，第二字漏识别
+132	白附子	Baifuzí	白附子	Baifuzi	拼音误识别
+139	瓜萎	Gualou	瓜蒌	Gualou	形近字
+139	瓜萎子	Gualouzi	瓜蒌子	Gualouzi	形近字
+140	炒瓜蒌子	Chagouzi!	炒瓜蒌子	Chaogualouzi	拼音误识别
+189	芜花	Yuanhua	芫花	Yuanhua	形近字
+191	芥子	Jie!	芥子	Jiezi	拼音误识别
+202	连翘	Líanqiao	连翘	Lianqiao	拼音误识别
+226	附子	FuI!	附子	Fuzi	拼音误识别
+228	鸡内金	Jíneijin	鸡内金	Jineijin	拼音误识别
+239	苦棟皮	Kulianpi	苦楝皮	Kulianpi	形近字
+257	金银花	Jinyinhuα	金银花	Jinyinhua	拼音误识别
+267	细去	Xíxin	细辛	Xixin	中文名误识别
+273	華茇	Bibo	荜茇	Bibo	形近字
+273	華澄茄	Bichengqie	荜澄茄	Bichengqie	形近字
+279	芜蔚子	Chongweizi	茺蔚子	Chongweizi	形近字
+293	鸦胆子	Yadanzí	鸦胆子	Yadanzi	拼音误识别
+303	急性子		急性子	Jixingzi	拼音行漏识别
+304	前胡	Qíanhu	前胡	Qianhu	拼音误识别
+309	秦艽	Qinjíao	秦艽	Qinjiao	拼音误识别
+318	桃枝	Taozhí	桃枝	Taozhi	拼音误识别
+329	粉草蘚	Fenbixie	粉萆薢	Fenbixie	形近字
+330	益母草	Yímucao	益母草	Yimucao	拼音误识别
+337	预知子	Yuzhii!	预知子	Yuzhizi	拼音误识别
+349	薪莫	Ximing	菥蓂	Ximing	形近字
+351	菊苣	nnf	菊苣	Juju	拼音误识别
+373	绵草蘚	Mianbixie	绵萆薢	Mianbixie	形近字
+374	斑螯	Banmao	斑蝥	Banmao	形近字
+393	滑石	Huashí	滑石	Huashi	拼音误识别
+396	蒺藜	!ii!	蒺藜	Jili	拼音误识别
+410	蓼大青叶	Líaodaqíngye	蓼大青叶	Liaodaqingye	拼音误识别
+415	蜘蛛香	Zhixzng	蜘蛛香	Zhizhuxiang	拼音误识别
