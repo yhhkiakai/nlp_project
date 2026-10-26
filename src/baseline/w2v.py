@@ -1,4 +1,4 @@
-"""词向量平均检索：在本语料上训练 word2vec，文档和查询都取词向量均值（或 idf 加权均值），按余弦相似度排序。
+"""词向量平均检索：在本语料上训练 word2vec，文档和查询都取词向量均值，按余弦相似度排序。
 
 用法（单独训练并查看近义词）：python -I src/baseline/w2v.py [--corpus data/corpus/corpus_section.jsonl]
         [--out data/models/w2v.kv] [--probe 人参 贮藏 功能与主治]
@@ -12,11 +12,9 @@ gensim 默认用内置 hash() 给每个词的初始向量取种子，而 Python 
 """
 import argparse
 import json
-import math
 import re
 import sys
 import zlib
-from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))  # -I 模式下脚本目录不在 sys.path 中
@@ -55,32 +53,17 @@ def train(corpus: str, out: str | None = None) -> KeyedVectors:
 
 
 class W2VRetriever:
-    """文档向量 = 词向量均值（只算词表内的词），再做 L2 归一化。
+    """文档向量 = 词向量均值（只算词表内的词），再做 L2 归一化。"""
 
-    idf=True 时按 idf 加权平均：idf(t) = ln(N / (df + 1)) + 1，df 在检索的这份切块上统计，
-    没在切块里出现过的词按 df=0 算。"的""本品"这类高频词权重低，药名这类低频词权重高。
-    """
-
-    def __init__(self, wv, docs: list[list[str]], idf: bool = False):
+    def __init__(self, wv, docs: list[list[str]]):
         self.wv = wv
-        self.idf = None
-        if idf:
-            n = len(docs)
-            df = Counter(t for d in docs for t in set(d))
-            self.idf = {t: math.log(n / (c + 1)) + 1 for t, c in df.items()}
-            self.default_idf = math.log(n) + 1
         self.matrix = np.stack([self.embed(d) for d in docs])
 
     def embed(self, tokens: list[str]) -> np.ndarray:
-        tokens = [t for t in tokens if t in self.wv.key_to_index]
-        if not tokens:
+        vecs = [self.wv[t] for t in tokens if t in self.wv.key_to_index]
+        if not vecs:
             return np.zeros(self.wv.vector_size, dtype=np.float32)
-        vecs = np.stack([self.wv[t] for t in tokens])
-        if self.idf is None:
-            v = vecs.mean(axis=0)
-        else:
-            w = np.array([self.idf.get(t, self.default_idf) for t in tokens])
-            v = w @ vecs / w.sum()
+        v = np.mean(vecs, axis=0)
         return v / (np.linalg.norm(v) or 1.0)
 
     def search(self, query: list[str], k: int) -> list[tuple[int, float]]:
@@ -95,8 +78,8 @@ class W2VRetriever:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--corpus", default="data/corpus/corpus_section.jsonl")
-    ap.add_argument("--out", default="data/models/w2v.kv")
+    ap.add_argument("--corpus", default=str(analyzers.ROOT / "data/corpus/corpus_section.jsonl"))
+    ap.add_argument("--out", default=str(analyzers.ROOT / "data/models/w2v.kv"))
     ap.add_argument("--probe", nargs="*", default=["人参", "贮藏", "功能与主治", "孕妇"],
                     help="训练完打印这些词的近义词，用来粗看向量质量")
     args = ap.parse_args()

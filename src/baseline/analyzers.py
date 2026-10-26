@@ -9,17 +9,22 @@
 """
 import logging
 import re
+from pathlib import Path
 from functools import lru_cache
 
 import jieba
 
 jieba.setLogLevel(logging.WARNING)
+# jieba 只把 U+4E00~U+9FD5 当汉字，"䗪虫"的"䗪"（U+45EA，扩展 A 区）会被单独切出来，
+# 词典里的"䗪虫"根本查不到。把扩展 A 区和基本区剩下的字补进去（cut() 每次调用时读这个模块变量）
+jieba.re_han_default = re.compile("([㐀-䶿一-鿿a-zA-Z0-9+#&\\._%\\-]+)", re.U)
 
-DRUG_DICT = "data/corpus/drug_dict.txt"
+ROOT = Path(__file__).resolve().parents[2]  # 项目根目录；默认路径都相对它，在哪个目录下运行脚本都行
+DRUG_DICT = str(ROOT / "data/corpus/drug_dict.txt")
 NAMES = ("jieba", "jieba-dict", "bigram")
 
 WORD_RE = re.compile(r"\w")
-# 䗪（U+4DEA）这类扩展 A 区汉字也算汉字
+# 䗪（U+45EA）这类扩展 A 区汉字也算汉字
 RUN_RE = re.compile(r"[㐀-䶿一-鿿]+|[a-z0-9]+")
 
 

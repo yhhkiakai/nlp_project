@@ -1,9 +1,9 @@
-"""非大模型基线一键入口：5 个检索器 × 3 种切块的检索结果 + 规则问答的答案。
+"""非大模型基线一键入口：4 个检索器 × 3 种切块的检索结果 + 规则问答的答案。
 
 用法：python -I src/baseline/run.py [--queries data/eval/dev.jsonl] [--corpus-dir data/corpus]
         [--out-dir outputs] [--k 10] [--min-score 8.0]
 
-检索器：bm25-jieba、bm25-jieba-dict、bm25-bigram、w2v-avg、w2v-idf（词向量平均 / idf 加权平均，
+检索器：bm25-jieba、bm25-jieba-dict、bm25-bigram、w2v-avg（词向量平均，
         jieba-dict 分词，在 corpus_section 上训练）
 输出（格式见 docs/分工.md 的"数据格式"）：
   outputs/retrieval_{检索器}_{切块}.jsonl   每题前 k 个结果
@@ -38,9 +38,9 @@ def write_jsonl(path: Path, rows: list[dict]) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--queries", default="data/eval/dev.jsonl")
-    ap.add_argument("--corpus-dir", default="data/corpus")
-    ap.add_argument("--out-dir", default="outputs")
+    ap.add_argument("--queries", default=str(analyzers.ROOT / "data/eval/dev.jsonl"))
+    ap.add_argument("--corpus-dir", default=str(analyzers.ROOT / "data/corpus"))
+    ap.add_argument("--out-dir", default=str(analyzers.ROOT / "outputs"))
     ap.add_argument("--k", type=int, default=10)
     ap.add_argument("--min-score", type=float, default=8.0, help="规则问答兜底检索的拒答阈值")
     args = ap.parse_args()
@@ -69,7 +69,6 @@ def main() -> None:
             retrievers = {f"bm25-{name}": BM25(docs)}
             if name == "jieba-dict":
                 retrievers["w2v-avg"] = w2v.W2VRetriever(wv, docs)
-                retrievers["w2v-idf"] = w2v.W2VRetriever(wv, docs, idf=True)
             for rname, r in retrievers.items():
                 rows = []
                 for q in queries:

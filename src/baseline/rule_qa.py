@@ -167,8 +167,8 @@ class RuleQA:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("questions", nargs="+")
-    ap.add_argument("--corpus", default="data/corpus/corpus_section.jsonl")
-    ap.add_argument("--drugs", default="data/corpus/drugs.tsv")
+    ap.add_argument("--corpus", default=str(analyzers.ROOT / "data/corpus/corpus_section.jsonl"))
+    ap.add_argument("--drugs", default=str(analyzers.ROOT / "data/corpus/drugs.tsv"))
     ap.add_argument("--min-score", type=float, default=8.0)
     args = ap.parse_args()
     with open(args.corpus, encoding="utf-8") as f:
