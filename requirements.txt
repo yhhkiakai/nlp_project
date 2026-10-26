@@ -8,3 +8,4 @@ gensim==4.4.0
 scipy==1.18.1
 smart_open==8.0.4
 wrapt==2.5.1
+sentence-transformers==6.2.0
