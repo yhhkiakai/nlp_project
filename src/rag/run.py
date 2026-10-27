@@ -13,7 +13,7 @@ from pathlib import Path
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from common import ROOT, load_jsonl, write_jsonl  # noqa: E402
+from common import ROOT, load_jsonl, resolve_corpus_dir, write_jsonl  # noqa: E402
 from retrieval import BGEEncoder, MODEL_NAME, RETRIEVER_NAME, VectorRetriever  # noqa: E402
 
 CORPORA = ("entry", "section", "fixed")
@@ -22,7 +22,7 @@ CORPORA = ("entry", "section", "fixed")
 def main() -> None:
     parser = argparse.ArgumentParser(description="BGE retrieval runner")
     parser.add_argument("--queries", default=str(ROOT / "data/eval/dev.jsonl"))
-    parser.add_argument("--corpus-dir", default=str(ROOT / "data/corpus"))
+    parser.add_argument("--corpus-dir", help="default: data/corpus or newest corpus_*/data/corpus")
     parser.add_argument("--out-dir", default=str(ROOT / "outputs"))
     parser.add_argument("--corpora", nargs="+", choices=CORPORA, default=list(CORPORA))
     parser.add_argument("--k", type=int, default=10, help="retrieval output depth (maximum 10 by default)")
@@ -41,10 +41,15 @@ def main() -> None:
         parser.error("each query must contain string fields qid and question")
     if len({row["qid"] for row in queries}) != len(queries):
         parser.error("query qid values must be unique")
-    corpus_dir, out_dir = Path(args.corpus_dir), Path(args.out_dir)
+    try:
+        corpus_dir = resolve_corpus_dir(args.corpus_dir)
+    except FileNotFoundError as exc:
+        parser.error(str(exc))
+    out_dir = Path(args.out_dir)
     embedding_cache_dir = Path(args.embedding_cache_dir)
     encoder = BGEEncoder(args.embedding_model, device=args.device,
                          cache_folder=ROOT / "data/models/huggingface")
+    print(f"Corpus: {corpus_dir}")
     print(f"BGE model: {args.embedding_model}; queries: {len(queries)}; retrieval depth: {args.k}")
 
     for corpus_name in args.corpora:
