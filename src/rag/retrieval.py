@@ -35,10 +35,25 @@ class BGEEncoder:
         self.model_name = model_name
         self.revision = revision or os.environ.get("RAG_EMBEDDING_REVISION")
         self.device = device or os.environ.get("RAG_EMBEDDING_DEVICE")
-        kwargs = {"device": self.device, "cache_folder": str(cache_folder) if cache_folder else None}
+        local_snapshot = self._local_snapshot(cache_folder, model_name)
+        load_from = str(local_snapshot) if local_snapshot else model_name
+        kwargs = {"device": self.device, "cache_folder": str(cache_folder) if cache_folder else None,
+                  "local_files_only": bool(local_snapshot)}
         if self.revision:
             kwargs["revision"] = self.revision
-        self.model = SentenceTransformer(model_name, **kwargs)
+        self.model = SentenceTransformer(load_from, **kwargs)
+
+    @staticmethod
+    def _local_snapshot(cache_folder: Path | None, model_name: str) -> Path | None:
+        if not cache_folder:
+            return None
+        model_dir = cache_folder / ("models--" + model_name.replace("/", "--"))
+        ref = model_dir / "refs/main"
+        if not ref.is_file():
+            return None
+        snapshot = model_dir / "snapshots" / ref.read_text(encoding="utf-8").strip()
+        required = ("modules.json", "config_sentence_transformers.json", "config.json")
+        return snapshot if all((snapshot / name).is_file() for name in required) else None
 
     def _encode(self, texts: list[str]) -> np.ndarray:
         if not texts:
