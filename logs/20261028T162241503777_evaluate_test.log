@@ -1,0 +1,6 @@
+["C:\\Users\\HUAWEI\\AppData\\Local\\Programs\\Python\\Python313\\python.exe", "-u", "src/eval/audit.py", "--corpus-dir", "data/corpus", "--out", "results/test/dataset_audit.json"]
+Dataset machine checks passed; pending human review: 200
+["C:\\Users\\HUAWEI\\AppData\\Local\\Programs\\Python\\Python313\\python.exe", "-u", "src/eval/evaluate.py", "--questions", "data/eval/test.jsonl", "--split", "test", "--corpus-dir", "data/corpus", "--outputs", "outputs/test", "--result-dir", "results/test", "--config", "config/eval_frozen.json"]
+Evaluated 19 files / 150 questions: calibrated
+["C:\\Users\\HUAWEI\\AppData\\Local\\Programs\\Python\\Python313\\python.exe", "-u", "src/eval/summary.py", "--results", "results/test"]
+Wrote CSV, SVG figures and generated report: results\test

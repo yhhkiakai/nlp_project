@@ -1,0 +1,18 @@
+{
+  "split": "dev",
+  "n": 50,
+  "seed": 42,
+  "strata": {
+    "('rule', 'alias')": 8,
+    "('rule', 'colloquial')": 12,
+    "('rule', 'cross')": 5,
+    "('rule', 'exact')": 15,
+    "('rule', 'out_of_scope')": 5,
+    "('rule', 'unanswerable')": 5
+  },
+  "metrics_sha256": "95e1d5ed55ae3f3661059bce4052c08a4c7a0b0a23672705eaa77483b9a158bc",
+  "config_sha256": "f70aa62a198bd0b9f0489be3947047bf68b75293eadd2427b03220df862dce5a",
+  "blind_sha256": "ec0cc681edd21c3ba02716284b19d7f4c7e4192b98a9e950841d8517c71f51ea",
+  "key_sha256": "2f3a9e348e88a7d3189dd9f8c17cd4214ee98d34bef6e529521f3fd3c0e948d6",
+  "threshold_status": "PROVISIONAL: threshold not calibrated on dev"
+}

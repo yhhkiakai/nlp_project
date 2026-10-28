@@ -9,7 +9,11 @@ __pycache__/
 
 # 原始 PDF 与数据：体积大且有版权，不进仓库、不进提交包
 *.pdf
-data/
+data/*
+!data/eval/
+data/eval/backup_*
+data/eval/before_*
+data/eval/__pycache__/
 
 # 探测与测试的临时输出
 tools/probe_out/
@@ -26,3 +30,10 @@ tools/probe_out/
 *.bin
 *.safetensors
 checkpoints/
+
+# 本地预审草稿、备份与模型生成缓存不提交
+**/archive_before_confirmation/
+**/AI预审*
+outputs/smoke/
+results/human_test/
+*.zip

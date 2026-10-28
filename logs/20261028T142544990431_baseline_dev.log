@@ -1,0 +1,22 @@
+["C:\\Users\\HUAWEI\\AppData\\Local\\Programs\\Python\\Python313\\python.exe", "-u", "src/eval/audit.py", "--corpus-dir", "data/corpus", "--out", "results/dev/dataset_audit.json"]
+Dataset machine checks passed; pending human review: 200
+["C:\\Users\\HUAWEI\\AppData\\Local\\Programs\\Python\\Python313\\python.exe", "-u", "src/baseline/run.py", "--queries", "data/eval/dev.jsonl", "--corpus-dir", "data/corpus", "--out-dir", "outputs/dev", "--k", "10", "--min-score", "8.0"]
+C:\Users\HUAWEI\AppData\Local\Programs\Python\Python313\Lib\site-packages\jieba\_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+评测题 50 道（data\eval\dev.jsonl），每题取前 10 个结果
+word2vec 训练完成：词表 8447 词，38.2s
+entry   jieba      613 块，2.4s
+entry   jieba-dict 613 块，2.6s
+entry   bigram     613 块，0.4s
+section jieba      7408 块，2.1s
+section jieba-dict 7408 块，2.6s
+section bigram     7408 块，0.5s
+fixed   jieba      3479 块，2.4s
+fixed   jieba-dict 3479 块，2.8s
+fixed   bigram     3479 块，0.4s
+规则问答：50 题，拒答 4 题，2.3s
+全部完成，用时 56.7s，输出在 outputs\dev/
+["C:\\Users\\HUAWEI\\AppData\\Local\\Programs\\Python\\Python313\\python.exe", "-u", "src/eval/evaluate.py", "--questions", "data/eval/dev.jsonl", "--split", "dev", "--corpus-dir", "data/corpus", "--outputs", "outputs/dev", "--result-dir", "results/dev", "--config", "config/eval.json"]
+Evaluated 13 files / 50 questions: PROVISIONAL: threshold not calibrated on dev
+["C:\\Users\\HUAWEI\\AppData\\Local\\Programs\\Python\\Python313\\python.exe", "-u", "src/eval/summary.py", "--results", "results/dev"]
+Wrote CSV, SVG figures and generated report: results\dev

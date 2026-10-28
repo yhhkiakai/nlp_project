@@ -1,0 +1,205 @@
+{
+  "version": "v2",
+  "seed": 42,
+  "total": 200,
+  "unique_questions": 200,
+  "counts": {
+    "exact": 60,
+    "alias": 30,
+    "colloquial": 50,
+    "cross": 20,
+    "unanswerable": 20,
+    "out_of_scope": 20
+  },
+  "dev_counts": {
+    "exact": 15,
+    "alias": 8,
+    "unanswerable": 5,
+    "colloquial": 12,
+    "out_of_scope": 5,
+    "cross": 5
+  },
+  "test_counts": {
+    "colloquial": 38,
+    "exact": 45,
+    "alias": 22,
+    "unanswerable": 15,
+    "out_of_scope": 15,
+    "cross": 15
+  },
+  "max_questions_per_gold_drug": 1,
+  "distinct_gold_drugs": 180,
+  "technical_section_questions": 0,
+  "question_overlap": 0,
+  "group_overlap": 0,
+  "drug_section_overlap": 0,
+  "evidence_exact_body_match": true,
+  "alias_forms": {
+    "pinyin": 30
+  },
+  "corpus_sha256": "d358f052e65c535a55e96369d7a1b2f1e1d398fe38ac6fa3ec2edebdbbf1c7d4",
+  "dictionary_sha256": "67b16363355439ec87a39fcd8997d1fd39be6e2cf6545c8bab82f0d47d596043",
+  "review_status": "All v2 questions need aspect-one confirmation; previous approval not inherited",
+  "absence_checks": [
+    {
+      "qid": "v2-q161",
+      "entity": "阿司匹林",
+      "entity_occurrences": 0,
+      "queried_attribute": "零售价格",
+      "attribute_occurrences": 0,
+      "semantic_absence": "manual confirmation required; exact absence is not semantic proof"
+    },
+    {
+      "qid": "v2-q162",
+      "entity": "布洛芬",
+      "entity_occurrences": 0,
+      "queried_attribute": "医保报销比例",
+      "attribute_occurrences": 0,
+      "semantic_absence": "manual confirmation required; exact absence is not semantic proof"
+    },
+    {
+      "qid": "v2-q163",
+      "entity": "对乙酰氨基酚",
+      "entity_occurrences": 0,
+      "queried_attribute": "商品条形码",
+      "attribute_occurrences": 0,
+      "semantic_absence": "manual confirmation required; exact absence is not semantic proof"
+    },
+    {
+      "qid": "v2-q164",
+      "entity": "二甲双胍",
+      "entity_occurrences": 0,
+      "queried_attribute": "线上销量排名",
+      "attribute_occurrences": 0,
+      "semantic_absence": "manual confirmation required; exact absence is not semantic proof"
+    },
+    {
+      "qid": "v2-q165",
+      "entity": "氯雷他定",
+      "entity_occurrences": 0,
+      "queried_attribute": "厂家客服电话",
+      "attribute_occurrences": 0,
+      "semantic_absence": "manual confirmation required; exact absence is not semantic proof"
+    },
+    {
+      "qid": "v2-q166",
+      "entity": "奥美拉唑",
+      "entity_occurrences": 0,
+      "queried_attribute": "药店库存数量",
+      "attribute_occurrences": 0,
+      "semantic_absence": "manual confirmation required; exact absence is not semantic proof"
+    },
+    {
+      "qid": "v2-q167",
+      "entity": "阿莫西林",
+      "entity_occurrences": 0,
+      "queried_attribute": "最近一次促销折扣",
+      "attribute_occurrences": 0,
+      "semantic_absence": "manual confirmation required; exact absence is not semantic proof"
+    },
+    {
+      "qid": "v2-q168",
+      "entity": "头孢克肟",
+      "entity_occurrences": 0,
+      "queried_attribute": "购买链接",
+      "attribute_occurrences": 0,
+      "semantic_absence": "manual confirmation required; exact absence is not semantic proof"
+    },
+    {
+      "qid": "v2-q169",
+      "entity": "维生素C片",
+      "entity_occurrences": 0,
+      "queried_attribute": "快递运费",
+      "attribute_occurrences": 0,
+      "semantic_absence": "manual confirmation required; exact absence is not semantic proof"
+    },
+    {
+      "qid": "v2-q170",
+      "entity": "胰岛素注射液",
+      "entity_occurrences": 0,
+      "queried_attribute": "电商用户评分",
+      "attribute_occurrences": 0,
+      "semantic_absence": "manual confirmation required; exact absence is not semantic proof"
+    },
+    {
+      "qid": "v2-q171",
+      "entity": "人参",
+      "entity_occurrences": 104,
+      "queried_attribute": "本周批发成交均价",
+      "attribute_occurrences": 0,
+      "semantic_absence": "manual confirmation required; exact absence is not semantic proof"
+    },
+    {
+      "qid": "v2-q172",
+      "entity": "黄芪",
+      "entity_occurrences": 39,
+      "queried_attribute": "当前市场售价",
+      "attribute_occurrences": 0,
+      "semantic_absence": "manual confirmation required; exact absence is not semantic proof"
+    },
+    {
+      "qid": "v2-q173",
+      "entity": "甘草",
+      "entity_occurrences": 63,
+      "queried_attribute": "最畅销商家的名称",
+      "attribute_occurrences": 0,
+      "semantic_absence": "manual confirmation required; exact absence is not semantic proof"
+    },
+    {
+      "qid": "v2-q174",
+      "entity": "当归",
+      "entity_occurrences": 38,
+      "queried_attribute": "电商退货政策",
+      "attribute_occurrences": 0,
+      "semantic_absence": "manual confirmation required; exact absence is not semantic proof"
+    },
+    {
+      "qid": "v2-q175",
+      "entity": "枸杞子",
+      "entity_occurrences": 11,
+      "queried_attribute": "本月出口总额",
+      "attribute_occurrences": 0,
+      "semantic_absence": "manual confirmation required; exact absence is not semantic proof"
+    },
+    {
+      "qid": "v2-q176",
+      "entity": "金银花",
+      "entity_occurrences": 10,
+      "queried_attribute": "网上购买的发票税率",
+      "attribute_occurrences": 0,
+      "semantic_absence": "manual confirmation required; exact absence is not semantic proof"
+    },
+    {
+      "qid": "v2-q177",
+      "entity": "菊花",
+      "entity_occurrences": 24,
+      "queried_attribute": "当前药店营业时间",
+      "attribute_occurrences": 0,
+      "semantic_absence": "manual confirmation required; exact absence is not semantic proof"
+    },
+    {
+      "qid": "v2-q178",
+      "entity": "陈皮",
+      "entity_occurrences": 31,
+      "queried_attribute": "某商店的库存批号",
+      "attribute_occurrences": 0,
+      "semantic_absence": "manual confirmation required; exact absence is not semantic proof"
+    },
+    {
+      "qid": "v2-q179",
+      "entity": "茯苓",
+      "entity_occurrences": 50,
+      "queried_attribute": "某个包装的防伪验证码",
+      "attribute_occurrences": 0,
+      "semantic_absence": "manual confirmation required; exact absence is not semantic proof"
+    },
+    {
+      "qid": "v2-q180",
+      "entity": "白术",
+      "entity_occurrences": 27,
+      "queried_attribute": "今天的配送到达时间",
+      "attribute_occurrences": 0,
+      "semantic_absence": "manual confirmation required; exact absence is not semantic proof"
+    }
+  ]
+}

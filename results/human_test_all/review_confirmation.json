@@ -1,0 +1,13 @@
+{
+  "reviewer": "祝一凡",
+  "n": 50,
+  "confirmation": "用户明确表示已逐题审查无误，同意将全部建议写入human_correct。",
+  "provenance": "AI辅助逐题审查建议，经祝一凡确认；不是无辅助盲评。",
+  "recorded_at": "2026-10-28T08:07:50.906492+00:00",
+  "suggestions_sha256": "29cba516e3fbf80047e48b22e6bf2e868011a10ff9aafca06b65ed3fcc3cd523",
+  "final_labels_sha256": "1b7441712c5277a294d4c10a71d636a765694dc9d98543a81b88c4bdd8efa886",
+  "correct_n": 35,
+  "incorrect_n": 15,
+  "split": "test",
+  "note": "可用于计算与自动评分的一致率，但报告应披露AI辅助及本人确认。"
+}
