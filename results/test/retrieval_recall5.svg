@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="580" viewBox="0 0 1000 580">
+<rect width="100%" height="100%" fill="white"/>
+<text x="15" y="25" font-size="16">test: Recall@5 — calibrated</text>
+<text x="10" y="62" font-size="12">bge-small-zh / entry</text>
+<rect x="350" y="45" width="385.42" height="23" fill="#2879b9"/>
+<text x="745.42" y="62" font-size="12">0.771</text>
+<text x="10" y="96" font-size="12">bge-small-zh / fixed</text>
+<rect x="350" y="79" width="350.00" height="23" fill="#2879b9"/>
+<text x="710.00" y="96" font-size="12">0.700</text>
+<text x="10" y="130" font-size="12">bge-small-zh / section</text>
+<rect x="350" y="113" width="381.25" height="23" fill="#2879b9"/>
+<text x="741.25" y="130" font-size="12">0.762</text>
+<text x="10" y="164" font-size="12">bm25-bigram / entry</text>
+<rect x="350" y="147" width="412.50" height="23" fill="#2879b9"/>
+<text x="772.50" y="164" font-size="12">0.825</text>
+<text x="10" y="198" font-size="12">bm25-bigram / fixed</text>
+<rect x="350" y="181" width="339.58" height="23" fill="#2879b9"/>
+<text x="699.58" y="198" font-size="12">0.679</text>
+<text x="10" y="232" font-size="12">bm25-bigram / section</text>
+<rect x="350" y="215" width="308.33" height="23" fill="#2879b9"/>
+<text x="668.33" y="232" font-size="12">0.617</text>
+<text x="10" y="266" font-size="12">bm25-jieba-dict / entry</text>
+<rect x="350" y="249" width="383.33" height="23" fill="#2879b9"/>
+<text x="743.33" y="266" font-size="12">0.767</text>
+<text x="10" y="300" font-size="12">bm25-jieba-dict / fixed</text>
+<rect x="350" y="283" width="306.25" height="23" fill="#2879b9"/>
+<text x="666.25" y="300" font-size="12">0.613</text>
+<text x="10" y="334" font-size="12">bm25-jieba-dict / section</text>
+<rect x="350" y="317" width="312.50" height="23" fill="#2879b9"/>
+<text x="672.50" y="334" font-size="12">0.625</text>
+<text x="10" y="368" font-size="12">bm25-jieba / entry</text>
+<rect x="350" y="351" width="397.92" height="23" fill="#2879b9"/>
+<text x="757.92" y="368" font-size="12">0.796</text>
+<text x="10" y="402" font-size="12">bm25-jieba / fixed</text>
+<rect x="350" y="385" width="304.17" height="23" fill="#2879b9"/>
+<text x="664.17" y="402" font-size="12">0.608</text>
+<text x="10" y="436" font-size="12">bm25-jieba / section</text>
+<rect x="350" y="419" width="312.50" height="23" fill="#2879b9"/>
+<text x="672.50" y="436" font-size="12">0.625</text>
+<text x="10" y="470" font-size="12">w2v-avg / entry</text>
+<rect x="350" y="453" width="8.33" height="23" fill="#2879b9"/>
+<text x="368.33" y="470" font-size="12">0.017</text>
+<text x="10" y="504" font-size="12">w2v-avg / fixed</text>
+<rect x="350" y="487" width="8.33" height="23" fill="#2879b9"/>
+<text x="368.33" y="504" font-size="12">0.017</text>
+<text x="10" y="538" font-size="12">w2v-avg / section</text>
+<rect x="350" y="521" width="14.58" height="23" fill="#2879b9"/>
+<text x="374.58" y="538" font-size="12">0.029</text>
+</svg>

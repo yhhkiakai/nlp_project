@@ -1,0 +1,9 @@
+{
+  "char_f1_threshold": 0.5,
+  "calibrated": false,
+  "calibration_split": null,
+  "seed": 42,
+  "llm_systems": ["llm-norag", "rag", "rag-norefuse"],
+  "citation_policy": "Primary: answer-level; only LLM answerable non-refusals, all citations exist and hit a gold; empty citations fail. Auxiliary micro citation precision also reported.",
+  "note": "0.5 is provisional, not a measured dev calibration. Add actual custom LLM system names to llm_systems before evaluation."
+}

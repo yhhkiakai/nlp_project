@@ -1,0 +1,28 @@
+["C:\\Users\\HUAWEI\\AppData\\Local\\Programs\\Python\\Python313\\python.exe", "-u", "src/corpus/clean.py", "--ocr", "D:/NLP/pages.jsonl", "--out", "data/corpus/paragraphs.jsonl"]
+页 24-434，行 35888，段落 15170，类型 {'title': 610, 'pinyin': 611, 'latin': 641, 'para': 12857, 'part': 451}
+页脚页码与推算不一致（多为页码识别错误）：[(352, 33)]
+输出 data\corpus\paragraphs.jsonl
+["C:\\Users\\HUAWEI\\AppData\\Local\\Programs\\Python\\Python313\\python.exe", "-u", "src/corpus/segment.py", "--paras", "data/corpus/paragraphs.jsonl", "--out", "data/corpus/entries.jsonl"]
+条目 613，小节 8814，炮制品 215，已应用名称修正 41 条
+输出 data\corpus\entries.jsonl
+["C:\\Users\\HUAWEI\\AppData\\Local\\Programs\\Python\\Python313\\python.exe", "-u", "src/corpus/chunk.py", "--entries", "data/corpus/entries.jsonl", "--out-dir", "data/corpus"]
+corpus_entry.jsonl：613 块，长度 中位数 1343，P90 1942，最长 6963
+corpus_section.jsonl：7408 块，长度 中位数 51，P90 363，最长 3315
+corpus_fixed.jsonl：3479 块，长度 中位数 303，P90 304，最长 307
+drug_dict.txt：836 词；输出目录 data\corpus
+["C:\\Users\\HUAWEI\\AppData\\Local\\Programs\\Python\\Python313\\python.exe", "-u", "src/corpus/stats.py", "--dir", "data/corpus"]
+条目 613（含饮片 451，炮制品 215，不完整 ['山豆根']）
+corpus_entry: {'n': 613, 'min': 213, 'p10': 674, 'p50': 1343, 'p90': 1942, 'max': 6963, 'mean': 1343.5}
+corpus_section: {'n': 7408, 'min': 10, 'p10': 19, 'p50': 51, 'p90': 363, 'max': 3315, 'mean': 113.2}
+corpus_fixed: {'n': 3479, 'min': 54, 'p10': 189, 'p50': 303, 'p90': 304, 'max': 307, 'mean': 280.9}
+输出 data\corpus\stats.json、data\corpus\qc_sample.tsv（30 块待人工核对）
+["C:\\Users\\HUAWEI\\AppData\\Local\\Programs\\Python\\Python313\\python.exe", "-u", "src/eval/audit.py", "--corpus-dir", "data/corpus", "--out", "results/dev/dataset_audit.json"]
+Dataset machine checks passed; pending human review: 200
+["C:\\Users\\HUAWEI\\AppData\\Local\\Programs\\Python\\Python313\\python.exe", "-u", "src/baseline/run.py", "--queries", "data/eval/dev.jsonl", "--corpus-dir", "data/corpus", "--out-dir", "outputs/dev", "--k", "10", "--min-score", "8.0"]
+Traceback (most recent call last):
+  File "C:\Users\HUAWEI\Documents\Codex\2026-10-22\ge\outputs\方面三交付\nlp_project-main\src\baseline\run.py", line 20, in <module>
+    import analyzers  # noqa: E402
+    ^^^^^^^^^^^^^^^^
+  File "C:\Users\HUAWEI\Documents\Codex\2026-10-22\ge\outputs\方面三交付\nlp_project-main\src\baseline\analyzers.py", line 15, in <module>
+    import jieba
+ModuleNotFoundError: No module named 'jieba'

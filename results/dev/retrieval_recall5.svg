@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="478" viewBox="0 0 1000 478">
+<rect width="100%" height="100%" fill="white"/>
+<text x="15" y="25" font-size="16">dev: Recall@5 — PROVISIONAL: threshold not calibrated on dev</text>
+<text x="10" y="62" font-size="12">bm25-bigram / entry</text>
+<rect x="350" y="45" width="387.50" height="23" fill="#2879b9"/>
+<text x="747.50" y="62" font-size="12">0.775</text>
+<text x="10" y="96" font-size="12">bm25-bigram / fixed</text>
+<rect x="350" y="79" width="343.75" height="23" fill="#2879b9"/>
+<text x="703.75" y="96" font-size="12">0.688</text>
+<text x="10" y="130" font-size="12">bm25-bigram / section</text>
+<rect x="350" y="113" width="312.50" height="23" fill="#2879b9"/>
+<text x="672.50" y="130" font-size="12">0.625</text>
+<text x="10" y="164" font-size="12">bm25-jieba-dict / entry</text>
+<rect x="350" y="147" width="375.00" height="23" fill="#2879b9"/>
+<text x="735.00" y="164" font-size="12">0.750</text>
+<text x="10" y="198" font-size="12">bm25-jieba-dict / fixed</text>
+<rect x="350" y="181" width="275.00" height="23" fill="#2879b9"/>
+<text x="635.00" y="198" font-size="12">0.550</text>
+<text x="10" y="232" font-size="12">bm25-jieba-dict / section</text>
+<rect x="350" y="215" width="325.00" height="23" fill="#2879b9"/>
+<text x="685.00" y="232" font-size="12">0.650</text>
+<text x="10" y="266" font-size="12">bm25-jieba / entry</text>
+<rect x="350" y="249" width="400.00" height="23" fill="#2879b9"/>
+<text x="760.00" y="266" font-size="12">0.800</text>
+<text x="10" y="300" font-size="12">bm25-jieba / fixed</text>
+<rect x="350" y="283" width="293.75" height="23" fill="#2879b9"/>
+<text x="653.75" y="300" font-size="12">0.588</text>
+<text x="10" y="334" font-size="12">bm25-jieba / section</text>
+<rect x="350" y="317" width="318.75" height="23" fill="#2879b9"/>
+<text x="678.75" y="334" font-size="12">0.637</text>
+<text x="10" y="368" font-size="12">w2v-avg / entry</text>
+<rect x="350" y="351" width="0.00" height="23" fill="#2879b9"/>
+<text x="360.00" y="368" font-size="12">0.000</text>
+<text x="10" y="402" font-size="12">w2v-avg / fixed</text>
+<rect x="350" y="385" width="0.00" height="23" fill="#2879b9"/>
+<text x="360.00" y="402" font-size="12">0.000</text>
+<text x="10" y="436" font-size="12">w2v-avg / section</text>
+<rect x="350" y="419" width="56.25" height="23" fill="#2879b9"/>
+<text x="416.25" y="436" font-size="12">0.113</text>
+</svg>
