@@ -1,0 +1,17 @@
+{
+  "char_f1_threshold": 0.21,
+  "calibrated": true,
+  "calibration_split": "dev",
+  "seed": 42,
+  "llm_systems": [
+    "llm-norag",
+    "rag",
+    "rag-norefuse"
+  ],
+  "citation_policy": "Primary: answer-level; only LLM answerable non-refusals, all citations exist and hit a gold; empty citations fail. Auxiliary micro citation precision also reported.",
+  "note": "Frozen from human DEV labels. Do not tune on test.",
+  "calibration_n": 40,
+  "dev_agreement": 1.0,
+  "labels_sha256": "23ef3c4035a8b0ade3de16701c8fdc1b9f64cf025573d08920fe222a64b447ef",
+  "dev_sample_manifest_sha256": "d56413e62620e9871232af1131cd4f679120951e6d78d76ab8f43c66f539681f"
+}

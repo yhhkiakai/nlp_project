@@ -1,0 +1,39 @@
+# 虚拟环境与缓存
+.venv/
+__pycache__/
+*.pyc
+
+# 密钥（API Key 只放环境变量或 .env）
+.env
+.env.*
+
+# 原始 PDF 与数据：体积大且有版权，不进仓库、不进提交包
+*.pdf
+data/*
+!data/eval/
+data/eval/backup_*
+data/eval/before_*
+data/eval/__pycache__/
+
+# 探测与测试的临时输出
+tools/probe_out/
+
+# 课程资料（任务书、课件），不属于项目代码
+第*章*.html
+第*章*_files/
+课程项目任务书_*.md
+项目报告模板_*.md
+贡献声明表_*.md
+
+# 模型权重与 checkpoint
+*.onnx
+*.bin
+*.safetensors
+checkpoints/
+
+# 本地预审草稿、备份与模型生成缓存不提交
+**/archive_before_confirmation/
+**/AI预审*
+outputs/smoke/
+results/human_test/
+*.zip

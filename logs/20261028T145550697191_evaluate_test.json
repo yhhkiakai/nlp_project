@@ -1,0 +1,52 @@
+{
+  "args": {
+    "mode": "evaluate",
+    "split": "test",
+    "ocr": null,
+    "corpus_dir": "data/corpus",
+    "outputs": "outputs/test",
+    "results": null,
+    "config": "config/eval_frozen.json",
+    "allow_paid_api": false,
+    "top_k": 5,
+    "min_score": 8.0,
+    "embedding_model": "BAAI/bge-small-zh-v1.5"
+  },
+  "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+  "status": "success",
+  "commands": [
+    [
+      "C:\\Users\\HUAWEI\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "-u",
+      "src/eval/audit.py",
+      "--corpus-dir",
+      "data/corpus",
+      "--out",
+      "results/test/dataset_audit.json"
+    ],
+    [
+      "C:\\Users\\HUAWEI\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "-u",
+      "src/eval/evaluate.py",
+      "--questions",
+      "data/eval/test.jsonl",
+      "--split",
+      "test",
+      "--corpus-dir",
+      "data/corpus",
+      "--outputs",
+      "outputs/test",
+      "--result-dir",
+      "results/test",
+      "--config",
+      "config/eval_frozen.json"
+    ],
+    [
+      "C:\\Users\\HUAWEI\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "-u",
+      "src/eval/summary.py",
+      "--results",
+      "results/test"
+    ]
+  ]
+}

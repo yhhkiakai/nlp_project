@@ -1,0 +1,36 @@
+{
+  "errors": [],
+  "counts": {
+    "exact": 60,
+    "alias": 30,
+    "unanswerable": 20,
+    "colloquial": 50,
+    "out_of_scope": 20,
+    "cross": 20
+  },
+  "splits": {
+    "dev": {
+      "exact": 15,
+      "alias": 8,
+      "unanswerable": 5,
+      "colloquial": 12,
+      "out_of_scope": 5,
+      "cross": 5
+    },
+    "test": {
+      "colloquial": 38,
+      "exact": 45,
+      "alias": 22,
+      "unanswerable": 15,
+      "out_of_scope": 15,
+      "cross": 15
+    }
+  },
+  "pending_review_n": 200,
+  "note": "机器检查不替代方面一逐题审核，不可答语义、个人建议和OCR需人工核验。",
+  "hashes": {
+    "data\\eval\\dev.jsonl": "df167a05acf776b810e78e9749870e326d1a583624922f451ee075207ee83d24",
+    "data\\eval\\test.jsonl": "d59b1af6b8da41f17df2c4c6f522cfb9614d8f34409e2853cab82a7532de8a2d",
+    "data\\corpus\\corpus_section.jsonl": "d358f052e65c535a55e96369d7a1b2f1e1d398fe38ac6fa3ec2edebdbbf1c7d4"
+  }
+}

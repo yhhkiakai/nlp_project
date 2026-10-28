@@ -1,0 +1,12 @@
+{
+  "reviewer": "祝一凡",
+  "n": 50,
+  "confirmation": "用户明确表示已逐题审查一遍，无误，同意采用全部建议。",
+  "provenance": "AI辅助初稿，祝一凡逐题复核确认；不是独立无辅助盲评。",
+  "recorded_at": "2026-10-28T06:42:28.471540+00:00",
+  "draft_sha256": "f88b19c67437103794022ff969a8ba91cf941cbb3ee745b8872a2b16e19a41fa",
+  "final_labels_sha256": "23ef3c4035a8b0ade3de16701c8fdc1b9f64cf025573d08920fe222a64b447ef",
+  "correct_n": 39,
+  "split": "dev",
+  "note": "不替代test人工抽样。历史初稿已归档，可恢复。"
+}
