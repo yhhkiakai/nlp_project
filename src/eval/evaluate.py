@@ -13,6 +13,15 @@ def validate_coverage(rows, questions, path):
         raise ValueError(f'{path}: missing={sorted(expected-actual)[:8]}, unknown={sorted(actual-expected)[:8]}')
 
 
+def portable(path):
+    """Path relative to the working directory, so results do not record the user's machine paths."""
+    path = Path(path).resolve()
+    try:
+        return path.relative_to(Path.cwd().resolve()).as_posix()
+    except ValueError:
+        return path.as_posix()
+
+
 def evaluate(questions_path, corpus_dir, outputs, result_dir, config_path, split='test'):
     config = json.loads(Path(config_path).read_text(encoding='utf-8'))
     threshold = config['char_f1_threshold']
@@ -78,10 +87,10 @@ def evaluate(questions_path, corpus_dir, outputs, result_dir, config_path, split
     result_dir.mkdir(parents=True, exist_ok=True)
     manifest = {'version': VERSION, 'split': split, 'threshold': threshold,
                 'status': 'calibrated' if config.get('calibrated') else 'PROVISIONAL: threshold not calibrated on dev',
-                'questions': str(Path(questions_path).resolve()), 'questions_sha256': digest(questions_path),
+                'questions': portable(questions_path), 'questions_sha256': digest(questions_path),
                 'config': config, 'config_sha256': digest(config_path),
                 'corpora': {s: digest(Path(corpus_dir) / f'corpus_{s}.jsonl') for s in corpora},
-                'outputs': {str(p.resolve()): digest(p) for p in paths}, 'metrics': metrics}
+                'outputs': {portable(p): digest(p) for p in paths}, 'metrics': metrics}
     write(result_dir / 'answer_scores.jsonl', answer_rows); write(result_dir / 'retrieval_scores.jsonl', retrieval_rows)
     save(result_dir / 'metrics.json', manifest)
     print(f'Evaluated {len(paths)} files / {len(questions)} questions: {manifest["status"]}')

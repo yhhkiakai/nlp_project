@@ -3,8 +3,8 @@
   "split": "dev",
   "threshold": 0.5,
   "status": "PROVISIONAL: threshold not calibrated on dev",
-  "questions": "C:\\Users\\HUAWEI\\Documents\\Codex\\2026-10-22\\ge\\outputs\\方面三交付\\nlp_project-main\\data\\eval\\dev.jsonl",
-  "questions_sha256": "df167a05acf776b810e78e9749870e326d1a583624922f451ee075207ee83d24",
+  "questions": "data/eval/dev.jsonl",
+  "questions_sha256": "024486088a33ccbca69e04d4c3a19f949de5c4268ad5759c2a0366a60052fa98",
   "config": {
     "char_f1_threshold": 0.5,
     "calibrated": false,
@@ -25,19 +25,19 @@
     "fixed": "eb871de53a564f6ca967fb8bd31c10b26a3ecf5dbc9e426c8db660e703a5c370"
   },
   "outputs": {
-    "C:\\Users\\HUAWEI\\Documents\\Codex\\2026-10-22\\ge\\outputs\\方面三交付\\nlp_project-main\\outputs\\dev\\retrieval_bm25-bigram_entry.jsonl": "510350277f39b51e0c69837847d64d735b44d6c52ea0ae62a0b4316e281ebcc5",
-    "C:\\Users\\HUAWEI\\Documents\\Codex\\2026-10-22\\ge\\outputs\\方面三交付\\nlp_project-main\\outputs\\dev\\retrieval_bm25-bigram_fixed.jsonl": "9be31629a8206aa6bc1b7c36c9a277dbcac4fe851a2d2f225b10d6bdb6b88c37",
-    "C:\\Users\\HUAWEI\\Documents\\Codex\\2026-10-22\\ge\\outputs\\方面三交付\\nlp_project-main\\outputs\\dev\\retrieval_bm25-bigram_section.jsonl": "a8c9c7d25339220a75828209c35476dfb0b99f0aca84a4d5385e3fbfb88c78f2",
-    "C:\\Users\\HUAWEI\\Documents\\Codex\\2026-10-22\\ge\\outputs\\方面三交付\\nlp_project-main\\outputs\\dev\\retrieval_bm25-jieba-dict_entry.jsonl": "12e3d176697e6d84b297abe38dce82af15ad6bc1c3bcc8ea21874a483f3dcb8c",
-    "C:\\Users\\HUAWEI\\Documents\\Codex\\2026-10-22\\ge\\outputs\\方面三交付\\nlp_project-main\\outputs\\dev\\retrieval_bm25-jieba-dict_fixed.jsonl": "3efec09bf0751c49609f027e55885b2f5ada6af7cdc8ddd98990d13a27d7bf98",
-    "C:\\Users\\HUAWEI\\Documents\\Codex\\2026-10-22\\ge\\outputs\\方面三交付\\nlp_project-main\\outputs\\dev\\retrieval_bm25-jieba-dict_section.jsonl": "193fa77f4502822aba7c70c395e9bf60dab3a5a46dd61bafa6c26801de0addd7",
-    "C:\\Users\\HUAWEI\\Documents\\Codex\\2026-10-22\\ge\\outputs\\方面三交付\\nlp_project-main\\outputs\\dev\\retrieval_bm25-jieba_entry.jsonl": "cd76b7114960684f71dacffcb8d7f761f8495206041d7059dad039b248eeb965",
-    "C:\\Users\\HUAWEI\\Documents\\Codex\\2026-10-22\\ge\\outputs\\方面三交付\\nlp_project-main\\outputs\\dev\\retrieval_bm25-jieba_fixed.jsonl": "44907353b946cda3c4afe0a709f9635606548eb6b7728c0c629a090a32e7a7b7",
-    "C:\\Users\\HUAWEI\\Documents\\Codex\\2026-10-22\\ge\\outputs\\方面三交付\\nlp_project-main\\outputs\\dev\\retrieval_bm25-jieba_section.jsonl": "a71de202214231ad4f90a5c45adc9c1cbfdf349454478fc43f02a926963439ba",
-    "C:\\Users\\HUAWEI\\Documents\\Codex\\2026-10-22\\ge\\outputs\\方面三交付\\nlp_project-main\\outputs\\dev\\retrieval_w2v-avg_entry.jsonl": "0b7f82249b884cd090f4811515026f9d3e7a86a14fb538b7d9937bac405700b0",
-    "C:\\Users\\HUAWEI\\Documents\\Codex\\2026-10-22\\ge\\outputs\\方面三交付\\nlp_project-main\\outputs\\dev\\retrieval_w2v-avg_fixed.jsonl": "4ff20d6d773e71b75145710ae6002a6a6d7ccee4f44f78c6c6e8f6550c2bded2",
-    "C:\\Users\\HUAWEI\\Documents\\Codex\\2026-10-22\\ge\\outputs\\方面三交付\\nlp_project-main\\outputs\\dev\\retrieval_w2v-avg_section.jsonl": "22e9ab70897b1ae8b13a52e42082ffae8066fb0832f8905ef49daab4efc916c3",
-    "C:\\Users\\HUAWEI\\Documents\\Codex\\2026-10-22\\ge\\outputs\\方面三交付\\nlp_project-main\\outputs\\dev\\answers_rule.jsonl": "c38309f855fdb78f85b522a6abc2726c11a23cd80140bd509ecf0922de45d534"
+    "outputs/dev/retrieval_bm25-bigram_entry.jsonl": "7d0e0ea224778851c760abe71157bf151438a30ecc7dd86629e330156a2303cd",
+    "outputs/dev/retrieval_bm25-bigram_fixed.jsonl": "4c276546a68b53dbc4b4ac369ee7a11ff40dcdd7d20b2db44cbf5a21acf59fa0",
+    "outputs/dev/retrieval_bm25-bigram_section.jsonl": "1ca00fded003ba39eb0bf6f4661d9b4e487a0ef75defad3e768fb549e4d1e670",
+    "outputs/dev/retrieval_bm25-jieba-dict_entry.jsonl": "3b63bd4c5b73586b04af907fe5492d9c6d42913eb66abfeccd4cc700b117d22a",
+    "outputs/dev/retrieval_bm25-jieba-dict_fixed.jsonl": "3050479f12f308419c9ba7e267c97e10b48d8b01baa697ee622eaecdbb4126db",
+    "outputs/dev/retrieval_bm25-jieba-dict_section.jsonl": "d0a2ec113b958efaf12c9eeab46b6dc39bf0f9661a0455323992f0699a05e850",
+    "outputs/dev/retrieval_bm25-jieba_entry.jsonl": "3789a48413f321b638b571b0bee5600160ee0aa6b5ee4f86ce61e01185b13a88",
+    "outputs/dev/retrieval_bm25-jieba_fixed.jsonl": "5162945552f577b973ec3101a8721531969a67324ee1bea4176b70c02cc6a4b1",
+    "outputs/dev/retrieval_bm25-jieba_section.jsonl": "f08ab4e0650ab9148f3a17ffde2cb43efbd1e28781728ef26a4aa734bde84693",
+    "outputs/dev/retrieval_w2v-avg_entry.jsonl": "ff082d9016d85e7bc5a3b8a4404525b88530a63b3db3d80e113f0840e007ea4f",
+    "outputs/dev/retrieval_w2v-avg_fixed.jsonl": "6e31fe4015acd161b4e0f0be48fc579f34b78891eeff16da0412e0c6b26ef720",
+    "outputs/dev/retrieval_w2v-avg_section.jsonl": "f58bdf2acf3aad5a848f6aef4e04dbf03c8b9931f8138bcf3dea5a48d114df5b",
+    "outputs/dev/answers_rule.jsonl": "12d83d3e20e330b109a1428b776848c8ce6e1584dd9ad0f235d798e916c9861b"
   },
   "metrics": [
     {

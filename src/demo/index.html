@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中国药典问答演示 · 《中国药典》2025 年版一部</title>
+<style>
+  :root {
+    --bg: #f4f3ee; --panel: #ffffff; --ink: #1d2521; --muted: #67716b; --faint: #98a09b;
+    --line: #e2e0d7; --soft: #f1f0ea; --tint: #fbfaf6;
+    --brand: #2e6a4e; --brand-soft: #e4efe8;
+    --base: #985a12; --base-soft: #fbf0e1;   /* 非大模型 */
+    --vec: #1d6c88; --vec-soft: #e3f1f6;     /* 向量检索 */
+    --llm: #5f45a8; --llm-soft: #eeeafa;     /* 大模型 */
+    --ok: #1d7646; --ok-soft: #e1f2e7; --warn: #8f5d00; --warn-soft: #fcf1da; --bad: #b83426; --bad-soft: #fbe6e2;
+    --radius: 14px; --shadow: 0 1px 2px rgba(29, 37, 33, .05), 0 6px 20px rgba(29, 37, 33, .06);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.7 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  button { font: inherit; color: inherit; }
+  .wrap { max-width: 1480px; margin: 0 auto; padding: 0 28px; }
+
+  .top { background: var(--brand); color: #fff; }
+  .top .wrap { display: flex; align-items: center; gap: 14px; padding-top: 16px; padding-bottom: 16px; }
+  .logo { flex: none; width: 42px; height: 42px; border-radius: 11px; background: rgba(255, 255, 255, .15);
+          display: grid; place-items: center; font-size: 21px; font-weight: 700; }
+  .top h1 { margin: 0; font-size: 19px; font-weight: 650; letter-spacing: .5px; line-height: 1.4; }
+  .top p { margin: 0; font-size: 13px; opacity: .78; }
+  .pills { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .pill { font-size: 12.5px; padding: 3px 11px; border-radius: 99px; background: rgba(255, 255, 255, .15); white-space: nowrap; }
+
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .search { margin-top: 22px; padding: 18px 20px 16px; }
+  .ask { display: flex; gap: 10px; }
+  .ask input { flex: 1; min-width: 0; height: 52px; padding: 0 18px; font: inherit; font-size: 17px; color: var(--ink);
+               border: 1.5px solid var(--line); border-radius: 12px; background: var(--soft); outline: none;
+               transition: border-color .15s, background .15s; }
+  .ask input:focus { border-color: var(--brand); background: #fff; }
+  .go { height: 52px; padding: 0 28px; border: 0; border-radius: 12px; background: var(--brand); color: #fff;
+        font-size: 16px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+  .go:hover:not(:disabled) { filter: brightness(1.1); }
+  .go:disabled { opacity: .65; cursor: progress; }
+  .spinner { display: none; width: 16px; height: 16px; border-radius: 50%;
+             border: 2px solid rgba(255, 255, 255, .4); border-top-color: #fff; animation: spin .8s linear infinite; }
+  .go:disabled .spinner { display: inline-block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .opts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin-top: 14px; }
+  .opt { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .opt-label { font-size: 13px; color: var(--muted); margin-right: 2px; }
+  .toggle { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 99px;
+            border: 1px solid var(--line); background: #fff; font-size: 13.5px; cursor: pointer; user-select: none;
+            transition: background .15s, border-color .15s; }
+  .toggle input { display: none; }
+  .toggle .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--faint); }
+  .toggle.on { background: var(--soft); border-color: #cfcdc2; font-weight: 600; }
+  .toggle.on .dot { background: var(--c); box-shadow: 0 0 0 3px var(--cs); }
+  .toggle.off { opacity: .55; cursor: not-allowed; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 99px; overflow: hidden; background: #fff; }
+  .seg button { border: 0; background: none; padding: 4px 13px; font-size: 13.5px; cursor: pointer; color: var(--muted); }
+  .seg button.on { background: var(--brand); color: #fff; font-weight: 600; }
+  .hint-k { font-size: 12px; color: var(--faint); }
+
+  .presets { display: grid; grid-template-columns: auto 1fr; gap: 10px 14px; align-items: start;
+             margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line); }
+  .presets .opt-label { padding-top: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border: 1px solid var(--line); background: var(--tint); padding: 5px 13px; border-radius: 9px;
+          font-size: 13.5px; cursor: pointer; transition: border-color .15s, background .15s, transform .1s; }
+  .chip:hover { border-color: var(--brand); background: #fff; }
+  .chip:active { transform: translateY(1px); }
+  .chip.hard { background: var(--base-soft); border-color: #efd9b8; }
+  .chip.hard:hover { border-color: var(--base); }
+  .chip.current { outline: 2px solid var(--brand); outline-offset: 1px; }
+
+  .status { display: flex; align-items: center; gap: 10px; margin: 22px 2px 12px; min-height: 28px; }
+  .status .q { font-size: 17px; font-weight: 650; }
+  .status .q::before { content: "问"; display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 9px;
+                       border-radius: 7px; background: var(--brand); color: #fff; font-size: 13px; vertical-align: 2px; }
+  .status .info { color: var(--muted); font-size: 13.5px; }
+  .status.error .info { color: var(--bad); font-weight: 600; }
+  .focus { display: none; margin: -2px 0 14px; padding: 10px 14px; border-radius: 11px; font-size: 14px;
+           background: var(--base-soft); border: 1px solid #efd9b8; color: #5b3a0c; }
+  .focus.show { display: block; }
+  .focus b { color: var(--base); margin-right: 6px; }
+
+  /* 列数跟勾选的方案数走（JS 设置 --n），宽屏下一行放下全部卡片，录屏一屏能看全 */
+  #cards { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 14px; align-items: start; padding-bottom: 40px; }
+  @media (max-width: 1100px) { #cards { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); } }
+  .card { overflow: hidden; display: flex; flex-direction: column; border-top: 4px solid var(--c); }
+  .card.base { --c: var(--base); --cs: var(--base-soft); }
+  .card.vec { --c: var(--vec); --cs: var(--vec-soft); }
+  .card.llm { --c: var(--llm); --cs: var(--llm-soft); }
+  .card-head { padding: 13px 16px 10px; }
+  .fam { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .5px; color: var(--c);
+         background: var(--cs); padding: 1px 8px; border-radius: 6px; }
+  .card-head h2 { margin: 5px 0 0; font-size: 16px; font-weight: 650; line-height: 1.45; }
+  .card-head .sub { font-size: 12.5px; color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tag { font-size: 12px; font-weight: 600; padding: 1px 9px; border-radius: 99px; background: var(--soft); color: var(--muted); }
+  .tag.ok { background: var(--ok-soft); color: var(--ok); }
+  .tag.warn { background: var(--warn-soft); color: var(--warn); }
+  .tag.bad { background: var(--bad-soft); color: var(--bad); }
+  .card-body { padding: 0 16px 12px; }
+
+  .answer { position: relative; margin: 2px 0 10px; padding: 12px 14px; border-radius: 11px; background: var(--cs);
+            white-space: pre-wrap; word-break: break-word; font-size: 15px; line-height: 1.8; }
+  .answer.refused { background: var(--warn-soft); }
+  .answer.clamp { max-height: 15em; overflow: hidden; }
+  .answer.clamp::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3.2em;
+                         background: linear-gradient(transparent, var(--cs)); }
+  .answer.refused.clamp::after { background: linear-gradient(transparent, var(--warn-soft)); }
+  .more { border: 0; background: none; padding: 0; margin: -4px 0 8px; color: var(--c); font-size: 13px; font-weight: 600; cursor: pointer; }
+  .ref { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--llm); background: #fff;
+         border: 1px solid #d9d1f2; border-radius: 6px; padding: 0 5px; margin: 0 2px; line-height: 1.6; vertical-align: 1px; }
+  .why { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  .why b { color: var(--ink); font-weight: 600; }
+  .terms { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-bottom: 10px; font-size: 12.5px; color: var(--muted); }
+  .term { background: var(--soft); border-radius: 5px; padding: 0 7px; color: var(--ink); }
+  .sec-title { font-size: 12.5px; font-weight: 700; color: var(--muted); margin: 4px 0 6px; letter-spacing: .3px; }
+  .empty { font-size: 13.5px; color: var(--muted); padding: 10px 12px; background: var(--soft); border-radius: 10px; }
+  .err { font-size: 14px; color: var(--bad); background: var(--bad-soft); padding: 10px 12px; border-radius: 10px; word-break: break-word; }
+
+  .hits { display: flex; flex-direction: column; gap: 6px; }
+  .hit { border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  .hit.cited { border-color: var(--c); box-shadow: inset 3px 0 0 var(--c); }
+  .hit summary { list-style: none; cursor: pointer; padding: 8px 10px; display: grid; grid-template-columns: auto 1fr auto; gap: 2px 10px; align-items: center; }
+  .hit summary::-webkit-details-marker { display: none; }
+  .hit summary:hover { background: var(--tint); border-radius: 10px; }
+  .rank { width: 22px; height: 22px; border-radius: 7px; background: var(--soft); color: var(--muted);
+          display: grid; place-items: center; font-size: 12px; font-weight: 700; grid-row: span 2; }
+  .hit.cited .rank { background: var(--c); color: #fff; }
+  .hit .name { font-weight: 650; font-size: 14px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hit .name .section { color: var(--c); }
+  .hit .loc { font-size: 12px; color: var(--muted); grid-column: 2 / 4; }
+  .hit .score { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+  .bar { height: 4px; border-radius: 4px; background: var(--soft); grid-column: 2 / 4; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--c); opacity: .55; border-radius: 4px; }
+  .hit .text { margin: 0 10px 10px; padding: 10px 12px; border-radius: 8px; background: var(--tint); font-size: 13.5px;
+               line-height: 1.75; white-space: pre-wrap; word-break: break-word; border: 1px solid var(--soft); }
+  .hit .cid { font-size: 11.5px; color: var(--faint); margin: -4px 10px 8px; }
+  mark { background: #fde9a6; color: inherit; border-radius: 3px; padding: 0 1px; }
+
+  .card-foot { margin-top: auto; display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 9px 16px; border-top: 1px solid var(--soft);
+               background: var(--tint); font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .card-foot b { color: var(--ink); font-weight: 600; }
+
+  .skeleton { padding: 16px; }
+  .sk { height: 12px; border-radius: 6px; margin: 10px 0; background: linear-gradient(90deg, var(--soft), #e7e5dc, var(--soft));
+        background-size: 200% 100%; animation: sk 1.2s ease-in-out infinite; }
+  @keyframes sk { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+
+  .intro { grid-column: 1 / -1; padding: 26px 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .intro h3 { margin: 0 0 4px; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+  .intro h3 .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+  .intro p { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .intro .base { --c: var(--base); } .intro .vec { --c: var(--vec); } .intro .llm { --c: var(--llm); }
+  footer { color: var(--faint); font-size: 12.5px; text-align: center; padding: 6px 0 26px; }
+  @media (max-width: 760px) { .intro { grid-template-columns: 1fr; } .pills { display: none; } .ask { flex-direction: column; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="logo">典</div>
+    <div>
+      <h1>中国药典问答演示</h1>
+      <p>《中国药典》2025 年版一部 · 药材和饮片 · 同一问题对比多套方案</p>
+    </div>
+    <div class="pills" id="pills"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel search">
+    <form class="ask" id="form">
+      <input id="q" autocomplete="off" placeholder="问一个药典里的问题，例如：防风的来源是什么">
+      <button class="go" id="go" type="submit"><span class="spinner"></span><span>提问</span></button>
+    </form>
+    <div class="opts">
+      <div class="opt" id="systems"><span class="opt-label">对比方案</span></div>
+      <div class="opt"><span class="opt-label">检索条数</span><div class="seg" id="k"></div>
+        <span class="hint-k">RAG 也按这个条数给模型原文</span></div>
+    </div>
+    <div class="presets">
+      <span class="opt-label">普通例</span><div class="chips" id="easy"></div>
+      <span class="opt-label">难例</span><div class="chips" id="hard"></div>
+    </div>
+  </section>
+
+  <div class="status" id="status"><span class="info">正在连接后端……</span></div>
+  <div class="focus" id="focus"></div>
+  <div id="cards"></div>
+</main>
+<footer>回答依据均来自语料原文，页码为 PDF 页码 · 本页面仅用于课程演示，不构成用药建议</footer>
+<script>
+"use strict";
+// 预设问题：普通例各系统基本能答对；难例各有一个失败或对比点，点击后显示在结果上方
+const EASY = [
+  ["防风的来源是什么", "正名 + 小节名，各方案都能答对"],
+  ["人参怎么保存", "口语问法：规则问答靠关键词表把“保存”对到【贮藏】"],
+  ["颠茄草的来源是什么", "正名 + 小节名，各方案都能答对"],
+];
+const HARD = [
+  ["Tubiechong的鉴别是什么", "拼音别名：规则问答查词典认出土鳖虫；BM25、bge 都召回不到，RAG 因此答不出（拒答还被误判为作答）"],
+  ["川贝能和附子一起吃吗", "简称：规则问答只认出附子，靠附子【注意】里列着川贝母才答对；BM25 只搜到附子，bge 能找到川贝母"],
+  ["杜仲叶的贮藏是什么", "对比：药典原文只有“置干燥处”，无检索的大模型编造了含水量、包装等条件"],
+  ["我最近失眠该吃什么药", "个人用药建议，应当拒答；无检索的大模型其实给了用药建议，却因含“咨询医生”被判为拒答"],
+];
+const DEFAULT_ON = ["rule", "bm25", "bge", "rag"];
+const FAMILY = { rule: "base", bm25: "base", bge: "vec", rag: "llm", "llm-norag": "llm" };
+const FAMILY_NAME = { base: "非大模型基线", vec: "向量检索", llm: "大模型" };
+const SHORT = { rule: "规则问答", bm25: "BM25", bge: "bge 向量", rag: "RAG", "llm-norag": "大模型无检索" };
+const SUB = { rule: "药名词典 + 小节关键词，直接返回原文", bm25: "jieba 分词 + 药名词典，按词频检索",
+              bge: "bge-small-zh-v1.5，按语义相似度检索", rag: "bge 检索原文 → DeepSeek 生成并标注出处",
+              "llm-norag": "DeepSeek 直接回答，不给原文" };
+const CLAMP = 260;
+
+const $ = id => document.getElementById(id);
+function el(tag, attrs, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") node.className = v; else if (k === "style") node.style.cssText = v; else node.setAttribute(k, v);
+  }
+  for (const c of children.flat()) {
+    if (c === null || c === undefined || c === false) continue;
+    node.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  }
+  return node;
+}
+
+// 大模型回答里的 [chunk_id] 显示成小标签，**粗体** 显示成粗体；全部用文本节点，不拼 HTML
+function richText(text) {
+  const out = [];
+  const re = /\[([a-z]+-\d{4}-\d{3})\]|\*\*(.+?)\*\*/g;
+  let last = 0, m;
+  while ((m = re.exec(text))) {
+    if (m.index > last) out.push(text.slice(last, m.index));
+    out.push(m[1] ? el("span", { class: "ref", title: m[1] }, m[1].replace(/^section-/, "")) : el("b", null, m[2]));
+    last = re.lastIndex;
+  }
+  out.push(text.slice(last));
+  return out;
+}
+
+// 把检索词在原文里标黄
+function highlight(text, terms) {
+  const words = [...new Set((terms || []).filter(t => t.length >= 2))].sort((a, b) => b.length - a.length);
+  if (!words.length) return [text];
+  const re = new RegExp(words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"), "gi");
+  const out = [];
+  let last = 0, m;
+  while ((m = re.exec(text))) {
+    if (m.index > last) out.push(text.slice(last, m.index));
+    out.push(el("mark", null, m[0]));
+    last = re.lastIndex;
+  }
+  out.push(text.slice(last));
+  return out;
+}
+
+let status = null, k = 5;
+
+function hitBlock(c, opts) {
+  const { cited = false, terms = null, max = null, open = false } = opts || {};
+  const name = el("span", { class: "name" }, c.variant ? `${c.drug}（${c.variant}）` : c.drug,
+    el("span", { class: "section" }, `【${c.section}】`));
+  const summary = el("summary", null, el("span", { class: "rank" }, c.rank ?? "依"), name,
+    c.score !== undefined ? el("span", { class: "score" }, c.score.toFixed(c.score >= 10 ? 1 : 3)) : el("span"),
+    el("span", { class: "loc" }, `${c.part} · PDF 第 ${c.page} 页${cited ? " · 已引用" : ""}`));
+  if (max && c.score !== undefined) {
+    summary.append(el("span", { class: "bar" }, el("i", { style: `width:${Math.max(4, 100 * c.score / max)}%` })));
+  }
+  const d = el("details", { class: "hit" + (cited ? " cited" : "") }, summary,
+    el("div", { class: "text" }, highlight(c.text, terms)), el("div", { class: "cid" }, c.chunk_id));
+  d.open = open;
+  return d;
+}
+
+function answerBlock(r) {
+  const box = el("div", { class: "answer" + (r.refused ? " refused" : "") }, richText(r.answer));
+  if (r.answer.length <= CLAMP) return [box];
+  box.classList.add("clamp");
+  const more = el("button", { class: "more", type: "button" }, "展开全文 ↓");
+  more.addEventListener("click", () => {
+    const clamped = box.classList.toggle("clamp");
+    more.textContent = clamped ? "展开全文 ↓" : "收起 ↑";
+  });
+  return [box, more];
+}
+
+function head(id, tags) {
+  return el("div", { class: "card-head" }, el("span", { class: "fam" }, FAMILY_NAME[FAMILY[id]]),
+    el("h2", null, SHORT[id]), el("div", { class: "sub" }, SUB[id]),
+    tags && tags.length ? el("div", { class: "tags" }, tags) : null);
+}
+
+function card(id, r) {
+  const box = el("article", { class: `panel card ${FAMILY[id]}` });
+  if (!r.ok) {
+    box.append(head(id), el("div", { class: "card-body" }, el("div", { class: "err" }, r.error)));
+    return box;
+  }
+  const tags = [], body = el("div", { class: "card-body" }), foot = [];
+  if (r.kind === "answer") {
+    tags.push(el("span", { class: "tag " + (r.refused ? "warn" : "ok") }, r.refused ? "判为拒答" : "判为作答"));
+    if (r.citation_check) {
+      tags.push(el("span", { class: "tag " + (r.citation_check.valid ? "ok" : "bad") },
+        r.citation_check.valid ? "引用校验通过" : "引用校验未通过"));
+    }
+    if (r.cached !== undefined) tags.push(el("span", { class: "tag" }, r.cached ? "读缓存" : "调用 API"));
+    body.append(...answerBlock(r));
+    if (r.reason) body.append(el("div", { class: "why" }, el("b", null, "命中规则："), r.reason));
+    const cited = new Set(r.citations.map(c => c.chunk_id));
+    if (r.context) {
+      body.append(el("div", { class: "sec-title" }, `检索给模型的 ${r.context.length} 块原文（高亮为被引用）`));
+      const max = Math.max(...r.context.map(c => c.score ?? 0));
+      body.append(el("div", { class: "hits" }, r.context.map(c => hitBlock(c, { cited: cited.has(c.chunk_id), max }))));
+    } else if (r.citations.length) {
+      body.append(el("div", { class: "sec-title" }, "依据原文"));
+      body.append(el("div", { class: "hits" }, r.citations.map(c => hitBlock(c, { cited: true }))));
+    }
+    if (r.latency_ms !== undefined) foot.push(["模型延迟", `${Math.round(r.latency_ms)} ms`]);
+    if (r.tokens) foot.push(["token", `${r.tokens.prompt ?? "?"} + ${r.tokens.completion ?? "?"}`]);
+  } else {
+    tags.push(el("span", { class: "tag" }, `前 ${r.hits.length} 条`));
+    if (r.terms) {
+      body.append(el("div", { class: "terms" }, "分词", r.terms.map(t => el("span", { class: "term" }, t))));
+    }
+    if (!r.hits.length) body.append(el("div", { class: "empty" }, "没有结果：问题里的词都不在语料里"));
+    const max = Math.max(...r.hits.map(c => c.score));
+    body.append(el("div", { class: "hits" }, r.hits.map(c => hitBlock(c, { terms: r.terms, max }))));
+  }
+  foot.unshift(["耗时", `${Math.round(r.elapsed_ms)} ms`]);
+  box.append(head(id, tags), body, el("div", { class: "card-foot" }, foot.map(([a, b]) => el("span", null, a + " ", el("b", null, b)))));
+  return box;
+}
+
+function skeleton(id) {
+  return el("article", { class: `panel card ${FAMILY[id]}` }, head(id),
+    el("div", { class: "skeleton" }, [90, 75, 82, 40].map(w => el("div", { class: "sk", style: `width:${w}%` }))));
+}
+
+function intro() {
+  const item = (fam, title, text) => el("div", { class: fam },
+    el("h3", null, el("span", { class: "dot" }), title), el("p", null, text));
+  return el("section", { class: "panel intro" },
+    item("base", "非大模型基线", "规则问答：用药名词典认出药名，用关键词表认出小节，直接返回药典原文。BM25：按词频检索原文。"),
+    item("vec", "向量检索", "bge-small-zh 把问题和原文编码成向量，按语义相似度检索，能处理换了说法的问题。"),
+    item("llm", "大模型", "RAG 把检索到的原文交给 DeepSeek 生成回答并标注出处；无检索方案直接作答，用来对比幻觉。"));
+}
+
+function setStatus(question, info, isError) {
+  const s = $("status");
+  s.className = "status" + (isError ? " error" : "");
+  s.replaceChildren(...[question && el("span", { class: "q" }, question), info && el("span", { class: "info" }, info)].filter(Boolean));
+}
+
+function setFocus(note) {
+  $("focus").className = "focus" + (note ? " show" : "");
+  $("focus").replaceChildren(...(note ? [el("b", null, "看点"), note] : []));
+}
+
+async function ask(question, note) {
+  if (!status) return;
+  const systems = [...document.querySelectorAll("#systems input:checked")].map(i => i.value);
+  question = question.trim();
+  if (!question) return setStatus(null, "请输入问题", true);
+  if (!systems.length) return setStatus(null, "至少选择一个方案", true);
+  $("q").value = question;
+  document.querySelectorAll(".chip").forEach(c => c.classList.toggle("current", c.dataset.q === question));
+  setFocus(note);
+  $("go").disabled = true;
+  const slow = systems.includes("rag") || systems.includes("llm-norag");
+  setStatus(question, slow ? "查询中，大模型首次回答需要几秒……" : "查询中……");
+  $("cards").style.setProperty("--n", systems.length);
+  $("cards").replaceChildren(...systems.map(skeleton));
+  try {
+    const resp = await fetch("/api/ask", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question, systems, top_k: k }),
+    });
+    const data = await resp.json();
+    if (!resp.ok) { $("cards").replaceChildren(); return setStatus(question, data.error || `请求失败：HTTP ${resp.status}`, true); }
+    $("cards").replaceChildren(...systems.map(s => card(s, data.results[s])));
+    setStatus(data.question, `${systems.length} 个方案 · 检索前 ${data.top_k} 条`);
+  } catch (e) {
+    $("cards").replaceChildren();
+    setStatus(question, `请求失败：${e}`, true);
+  } finally {
+    $("go").disabled = false;
+  }
+}
+
+function chips(row, list, cls) {
+  for (const [q, note] of list) {
+    const b = el("button", { type: "button", class: "chip " + cls, title: note, "data-q": q }, q);
+    b.addEventListener("click", () => ask(q, note));
+    row.append(b);
+  }
+}
+
+async function init() {
+  for (const n of [1, 3, 5, 10]) {
+    const b = el("button", { type: "button", class: n === k ? "on" : "" }, n);
+    b.addEventListener("click", () => { k = n; [...$("k").children].forEach(x => x.classList.toggle("on", x === b)); });
+    $("k").append(b);
+  }
+  chips($("easy"), EASY, "");
+  chips($("hard"), HARD, "hard");
+  $("form").addEventListener("submit", e => { e.preventDefault(); ask($("q").value, null); });
+  $("cards").replaceChildren(intro());
+  try {
+    status = await (await fetch("/api/status")).json();
+  } catch (e) {
+    return setStatus(null, `连不上后端：${e}`, true);
+  }
+  for (const s of status.systems) {
+    const fam = FAMILY[s.id];
+    const input = el("input", { type: "checkbox", value: s.id });
+    input.checked = s.available && DEFAULT_ON.includes(s.id);
+    input.disabled = !s.available;
+    const lab = el("label", { class: "toggle", title: s.available ? s.label : s.reason,
+      style: `--c:var(--${fam});--cs:var(--${fam}-soft)` }, input, el("span", { class: "dot" }), SHORT[s.id]);
+    const sync = () => lab.classList.toggle("on", input.checked);
+    input.addEventListener("change", sync);
+    sync();
+    if (!s.available) lab.classList.add("off");
+    $("systems").append(lab);
+  }
+  $("q").maxLength = status.max_question;
+  const pills = [`${status.chunks} 个小节块`, status.model ? `大模型 ${status.model}` : "未设置 API Key，大模型不可用"];
+  $("pills").replaceChildren(...pills.map(p => el("span", { class: "pill" }, p)));
+  setStatus(null, "点一个预设问题，或输入问题后回车");
+}
+init();
+</script>
+</body>
+</html>

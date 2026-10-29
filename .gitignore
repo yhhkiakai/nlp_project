@@ -37,3 +37,6 @@ checkpoints/
 outputs/smoke/
 results/human_test/
 *.zip
+
+# run.py 每次运行生成的日志，不提交
+logs/
