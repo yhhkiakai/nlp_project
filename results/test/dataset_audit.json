@@ -29,8 +29,8 @@
   "pending_review_n": 200,
   "note": "机器检查不替代方面一逐题审核，不可答语义、个人建议和OCR需人工核验。",
   "hashes": {
-    "data\\eval\\dev.jsonl": "df167a05acf776b810e78e9749870e326d1a583624922f451ee075207ee83d24",
-    "data\\eval\\test.jsonl": "d59b1af6b8da41f17df2c4c6f522cfb9614d8f34409e2853cab82a7532de8a2d",
+    "data\\eval\\dev.jsonl": "024486088a33ccbca69e04d4c3a19f949de5c4268ad5759c2a0366a60052fa98",
+    "data\\eval\\test.jsonl": "4cfaa8a19058935dd4799512dc088e261525706fcfc7378713ae58e94018f36f",
     "data\\corpus\\corpus_section.jsonl": "d358f052e65c535a55e96369d7a1b2f1e1d398fe38ac6fa3ec2edebdbbf1c7d4"
   }
 }

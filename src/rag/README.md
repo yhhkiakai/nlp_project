@@ -7,7 +7,6 @@
 以下命令均在项目根目录执行。建议使用独立虚拟环境：
 
 ```powershell
-cd D:\NLP\nlp_project
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
